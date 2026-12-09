@@ -1,3 +1,4 @@
+
 name: Transaction API CI/CD
 
 on:
@@ -15,7 +16,7 @@ jobs:
     services:
       postgres:
         image: postgres:16-alpine
-         ports:
+        ports:
           - 5432:5432
         env:
           POSTGRES_DB: transactions_db
@@ -44,7 +45,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-           - name: Wait for PostgreSQL
+      - name: Wait for PostgreSQL
         run: |
           python - <<'PY'
           import os
